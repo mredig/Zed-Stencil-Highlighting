@@ -1,107 +1,52 @@
-; Stencil template syntax highlighting
+; Syntax highlighting for Stencil templates
 
-; Comments
-(comment) @comment
-
-; Template tags and expressions
-"{%" @punctuation.special
-"%}" @punctuation.special
+; Template delimiters
 "{{" @punctuation.special
 "}}" @punctuation.special
+"{%" @punctuation.special
+"%}" @punctuation.special
 "{#" @punctuation.special
 "#}" @punctuation.special
 
-; Keywords and control flow
-(keyword) @keyword
-"if" @keyword
-"endif" @keyword
-"else" @keyword
-"elif" @keyword
-"for" @keyword
-"endfor" @keyword
-"in" @keyword
-"block" @keyword
-"endblock" @keyword
-"extends" @keyword
-"include" @keyword
-"with" @keyword
-"as" @keyword
-"set" @keyword
-"macro" @keyword
-"endmacro" @keyword
-"call" @keyword
-"endcall" @keyword
-"filter" @keyword
-"endfilter" @keyword
-"raw" @keyword
-"endraw" @keyword
+; Template expressions - {{ variable }}
+(expression
+  (expression_content) @variable)
 
-; Operators
-"==" @operator
-"!=" @operator
-"<=" @operator
-">=" @operator
-"<" @operator
-">" @operator
-"+" @operator
-"-" @operator
-"*" @operator
-"/" @operator
-"%" @operator
-"and" @operator
-"or" @operator
-"not" @operator
-"|" @operator
-"=" @operator
+; Template statements - {% if condition %}
+(statement
+  (statement_content) @keyword)
 
-; Literals
-(string) @string
-(number) @number
-(boolean) @boolean
-"true" @boolean
-"false" @boolean
-"nil" @constant
-"null" @constant
+; Comments - {# comment #}
+(comment
+  (comment_content)? @comment)
 
-; Variables and identifiers
-(identifier) @variable
-(property) @property
+; Plain text
+(text) @text
 
-; Function calls and filters
-(function_call
-  function: (identifier) @function)
+; Additional patterns for common Stencil constructs within expressions and statements
+((expression_content) @variable
+  (#match? @variable "^\\s*[a-zA-Z_][a-zA-Z0-9_.]*\\s*$"))
 
-; Template inheritance and includes
-(extends_statement
-  template: (string) @string.special)
+((expression_content) @string
+  (#match? @string "\"[^\"]*\"|'[^']*'"))
 
-(include_statement
-  template: (string) @string.special)
+((expression_content) @number
+  (#match? @number "\\b\\d+(\\.\\d+)?\\b"))
 
-(block_statement
-  name: (identifier) @tag)
+; Statement keywords
+((statement_content) @keyword
+  (#match? @statement_content "^\\s*(if|endif|else|elif|for|endfor|block|endblock|extends|include|set|macro|endmacro)\\b"))
 
-; Punctuation
-"(" @punctuation.bracket
-")" @punctuation.bracket
-"[" @punctuation.bracket
-"]" @punctuation.bracket
-"," @punctuation.delimiter
-"." @punctuation.delimiter
-":" @punctuation.delimiter
+((statement_content) @operator
+  (#match? @statement_content "\\b(and|or|not|in)\\b"))
 
-; String escapes
-(escape_sequence) @string.escape
+; Operators in expressions
+((expression_content) @operator
+  (#match? @expression_content "[=!<>]=?|[+\\-*/]|\\|"))
 
-; HTML content (when mixed with HTML)
-(tag_name) @tag
-(attribute_name) @attribute
-(attribute_value) @string
-"<" @punctuation.bracket
-">" @punctuation.bracket
-"</" @punctuation.bracket
-"/>" @punctuation.bracket
+; String literals in statements and expressions
+((statement_content) @string
+  (#match? @statement_content "\"[^\"]*\"|'[^']*'"))
 
-; Special Stencil-specific constructs
-(template_expression) @embedded
-(template_statement) @embedded
+((expression_content) @property
+  (#match? @expression_content "\\.[a-zA-Z_][a-zA-Z0-9_]*"))
