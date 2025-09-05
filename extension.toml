@@ -8,4 +8,4 @@ repository = "https://github.com/yourusername/zed-stencil"
 
 [grammars.stencil]
 repository = "file:///Users/mredig/Developer/StencilLanguage/tree-sitter-stencil"
-rev = "7e12c7c036f6f5dc1500877139fd62ead8122391"
+rev = "6f4ae2790e55f9d4428f4744216db0df1ad8e773"
