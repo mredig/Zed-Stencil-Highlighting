@@ -1,6 +1,6 @@
 # Stencil Language Extension for Zed
 
-This extension provides syntax highlighting and language support for Stencil template files in the Zed editor.
+A minimal Zed extension that provides syntax highlighting for Stencil template files.
 
 ## What is Stencil?
 
@@ -9,43 +9,25 @@ Stencil is a simple and powerful template language for Swift. It provides a synt
 ## Features
 
 - Syntax highlighting for Stencil template syntax
-- Bracket matching for template delimiters (`{{`, `{%`, `{#`)
-- Auto-indentation for block structures
-- Code outline/navigator support
-- Mixed HTML/Stencil content support
-- Language server integration (HTML-based for now)
+- Support for `.stencil` file extensions
+- No compilation required - pure Tree-sitter queries
 
 ## Installation
-
-### From Zed Extensions (Future)
-
-Once published, you'll be able to install this extension directly from Zed's extension marketplace.
 
 ### Manual Installation (Development)
 
 1. Clone or download this repository
 2. Open Zed and go to Extensions
 3. Click "Install Dev Extension" and select this folder
-4. The extension should now be active
+4. The extension should now be active for `.stencil` files
 
 ## Supported File Extensions
 
 - `.stencil` - Stencil template files
 
-## Language Server
+## Stencil Syntax Highlighting
 
-This extension currently uses the HTML language server for basic functionality since Stencil templates often contain HTML. To get the best experience:
-
-1. Install the HTML language server:
-   ```bash
-   npm install -g vscode-langservers-extracted
-   ```
-
-2. The extension will automatically detect and use the language server
-
-## Stencil Syntax Support
-
-The extension recognizes the following Stencil constructs:
+The extension highlights the following Stencil constructs:
 
 ### Template Expressions
 ```stencil
@@ -79,81 +61,56 @@ The extension recognizes the following Stencil constructs:
 {% endblock %}
 ```
 
-### Includes
-```stencil
-{% include "partial.stencil" %}
+### Keywords and Operators
+- Control flow: `if`, `endif`, `else`, `elif`, `for`, `endfor`, `in`
+- Template structure: `block`, `endblock`, `extends`, `include`
+- Operators: `==`, `!=`, `and`, `or`, `not`, etc.
+- Literals: strings, numbers, booleans (`true`, `false`)
+
+## File Structure
+
 ```
-
-### Macros
-```stencil
-{% macro button(title, url) %}
-  <a href="{{ url }}">{{ title }}</a>
-{% endmacro %}
-
-{{ button("Click me", "/link") }}
+StencilLanguage/
+├── extension.toml              # Main extension configuration
+├── README.md                   # This file
+└── languages/
+    └── stencil/
+        ├── config.toml         # Language configuration
+        └── highlights.scm      # Syntax highlighting rules
 ```
 
 ## Development
 
-### Prerequisites
+### No Compilation Required
 
-- Rust (latest stable)
-- Zed editor
+This extension uses only Tree-sitter queries for syntax highlighting, so no Rust compilation is needed. The extension works purely through:
 
-### Building
-
-1. Make sure you have Rust installed
-2. Run `cargo build --release` to build the extension
-3. The extension will be built as a WebAssembly module
-
-### Tree-sitter Grammar
-
-Currently, this extension uses the HTML tree-sitter grammar as a base. For full Stencil support, you might want to:
-
-1. Create a dedicated Stencil tree-sitter grammar
-2. Update the `extension.toml` to reference the new grammar
-3. Adjust the syntax highlighting queries accordingly
+1. `extension.toml` - Defines the extension and references the HTML tree-sitter grammar
+2. `languages/stencil/config.toml` - Basic language configuration
+3. `languages/stencil/highlights.scm` - Syntax highlighting rules
 
 ### Customizing Syntax Highlighting
 
-Edit the files in `languages/stencil/` to customize the language support:
-
-- `config.toml` - Basic language configuration
-- `highlights.scm` - Syntax highlighting rules
-- `brackets.scm` - Bracket matching rules
-- `outline.scm` - Code outline structure
-- `indents.scm` - Indentation rules
-- `injections.scm` - Mixed content support
+Edit `languages/stencil/highlights.scm` to adjust the syntax highlighting rules. The file uses Tree-sitter query syntax to match different parts of Stencil templates.
 
 ### Testing
 
-Create test `.stencil` files to verify the syntax highlighting and features work correctly. The extension should automatically activate when opening `.stencil` files.
+Create test `.stencil` files to verify the syntax highlighting works correctly. The extension should automatically activate when opening `.stencil` files in Zed.
+
+## Tree-sitter Grammar
+
+Currently uses the HTML tree-sitter grammar as a base since Stencil templates often contain HTML content. For more accurate parsing, a dedicated Stencil tree-sitter grammar could be created in the future.
 
 ## Contributing
 
 1. Fork this repository
-2. Make your changes
+2. Make your changes to the highlighting rules
 3. Test with various Stencil template files
 4. Submit a pull request
 
-## Known Limitations
-
-- Uses HTML tree-sitter grammar instead of a dedicated Stencil grammar
-- Language server support is basic (HTML-focused)
-- Some advanced Stencil features may not be fully supported
-
-## Future Improvements
-
-- [ ] Create a dedicated Stencil tree-sitter grammar
-- [ ] Implement a Stencil-specific language server
-- [ ] Add snippet support for common Stencil patterns
-- [ ] Improve mixed content handling (HTML + Stencil)
-- [ ] Add template validation and error checking
-- [ ] Support for StencilSwiftKit extensions
-
 ## License
 
-MIT License - see LICENSE file for details
+MIT License
 
 ## References
 

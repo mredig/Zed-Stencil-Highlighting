@@ -2,28 +2,5 @@ name = "Stencil"
 grammar = "stencil"
 path_suffixes = ["stencil"]
 line_comments = ["{# ", " #}"]
-block_comment = ["{#", "#}"]
 tab_size = 2
 hard_tabs = false
-
-# Stencil template files often have mixed content
-# This helps with word selection in template contexts
-word_characters = ["_", "-"]
-
-# Auto-closing brackets for Stencil syntax
-brackets = [
-  { start = "{", end = "}", close = true, newline = true },
-  { start = "[", end = "]", close = true, newline = false },
-  { start = "(", end = ")", close = true, newline = false },
-  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string"] },
-  { start = "'", end = "'", close = true, newline = false, not_in = ["string"] },
-  { start = "{%", end = "%}", close = true, newline = false },
-  { start = "{{", end = "}}", close = true, newline = false },
-]
-
-# Override settings for different contexts
-[overrides.string]
-word_characters = ["_", "-", "."]
-
-[overrides.comment]
-line_comments = []
